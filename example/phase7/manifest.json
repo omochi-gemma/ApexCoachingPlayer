@@ -1,0 +1,45 @@
+{
+  "format": "apexcoach-manifest-1",
+  "outputs": [
+    {
+      "title": "合流とカバーの振り返り",
+      "targets": [
+        "A"
+      ],
+      "clips": [
+        {
+          "id": "be7d1125217940d5b1bb49b0b06271cc",
+          "revision": "0faa4141888e27dad9e84833a1dfdd1cc23d485f1d9ae3bde8d1f9ef33158f0f",
+          "start_ms": 10000
+        },
+        {
+          "id": "3a156cd33b0d459898e5e0e656d25ea8",
+          "revision": "f28a3cc3be94bd99cfd38c5b8ec229d75102764c91662d3dc244a2e315b08d78",
+          "start_ms": 20000
+        },
+        {
+          "id": "ce79952da6054915904a00bc34ae8bf0",
+          "revision": "9fd99c590c597cce63f1fc2b6ad3b9268a9db4f5e0d7537a70db3eabead44487",
+          "start_ms": 42500
+        },
+        {
+          "id": "be7d1125217940d5b1bb49b0b06271cc",
+          "revision": "0faa4141888e27dad9e84833a1dfdd1cc23d485f1d9ae3bde8d1f9ef33158f0f",
+          "start_ms": 52500
+        }
+      ],
+      "revision": "29ae0abbfcd44a96535c6e3e1c9bfc06082c216be60f6b3d7548c196f5a9a43b",
+      "created": "2026-12-24T14:05:47.641886+00:00",
+      "duration_ms": 72500,
+      "height": 720,
+      "fps": 30,
+      "codecs": [
+        "H.264",
+        "AAC"
+      ],
+      "bytes": 1129072,
+      "file": "reviews/合流とカバーの振り返り.mp4",
+      "verified": true
+    }
+  ]
+}

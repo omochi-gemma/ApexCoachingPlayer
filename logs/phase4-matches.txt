@@ -1,0 +1,13 @@
+﻿size PySide6.QtCore.QSize(1280, 720) PySide6.QtCore.QSize(715, 215) audio True
+paused 21 12.38 13.58
+seeks 24 147.87 181.06
+bookmarks 1 autosaves 0 drawings 3
+play 6 1 294 0 0 0.0 258 6000
+bookmarks 2 autosaves 1 drawings 3
+play 6 0.5 186 0 0 0.0 261 3000
+bookmarks 3 autosaves 2 drawings 3
+play 6 1.5 276 0 0 0.0 264 9024
+bookmarks 4 autosaves 2 drawings 3
+play 6 2 287 0 0 0.0 266 12000
+playing 120 29.69 43.2
+done True

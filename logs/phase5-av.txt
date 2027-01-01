@@ -1,0 +1,18 @@
+﻿A priming -1024 duration 1024 samples
+A 552000 peaks [0.232217, 0.0, 0.094374, 0.0, 0.280551]
+A h264 yuv420p aac
+A 210 bar 0.899
+A 420 bar 0.2
+A 480 bar 0.0
+B priming -1024 duration 1024 samples
+B 552000 peaks [0.27328, 0.0, 0.027348, 0.0, 0.035442]
+B h264 yuv420p aac
+B 210 bar 0.9
+B 420 bar 0.2
+B 480 bar 0.0
+C priming -1024 duration 1024 samples
+C 552000 peaks [0.315192, 0.0, 0.015302, 0.0, 0.325405]
+C h264 yuv420p aac
+C 210 bar 0.9
+C 420 bar 0.2
+C 480 bar 0.0

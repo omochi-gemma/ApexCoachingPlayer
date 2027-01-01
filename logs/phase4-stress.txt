@@ -1,0 +1,9 @@
+﻿pages 500 retained 128 cost 110592 heap MiB current/peak 54.19 54.19 rss MiB 286
+pages 1000 retained 128 cost 110592 heap MiB current/peak 108.22 108.22 rss MiB 502
+pages 1500 retained 128 cost 110592 heap MiB current/peak 162.26 162.26 rss MiB 749
+strokes 18000 points 1152000 seconds 7.6
+confirmed targets 1500 weight 1296000
+cold ms [71.97, 71.29, 67.41]
+16000 points per view 30 71.29 71.97
+rss MiB 446
+persisted 48000 points

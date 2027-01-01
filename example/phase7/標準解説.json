@@ -1,0 +1,46 @@
+{
+  "subs": {
+    "size": 48,
+    "color": "#ffffff",
+    "background": "#101827",
+    "opacity": 80,
+    "outline": true,
+    "align": "中央",
+    "position": "下部",
+    "bar": true,
+    "tint": "#39e3be",
+    "speed": 5,
+    "font": "Yu Gothic UI",
+    "accent": "#ffdb30"
+  },
+  "ink": {
+    "color": "#ff3045",
+    "pen_width": 6,
+    "opacity": 100,
+    "marker": 45,
+    "animation": "即時",
+    "duration": 1000
+  },
+  "zooms": {
+    "factor": 200,
+    "enter": 300,
+    "exit": 300
+  },
+  "lasers": {
+    "color": "#ff4050",
+    "size": 14,
+    "trail": true
+  },
+  "audio": {
+    "audio": true,
+    "sound": "追従",
+    "pitch": false,
+    "volume": 100
+  },
+  "creation": {
+    "before": 10000,
+    "after": 5000,
+    "hold": 0,
+    "mode": "自動"
+  }
+}

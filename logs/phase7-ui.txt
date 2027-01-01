@@ -1,0 +1,17 @@
+window PySide6.QtCore.QSize(980, 610)
+cancel and retry OK
+cycle 1 rss MiB 191.6 threads handles 181 783
+cycle 2 rss MiB 201.3 threads handles 181 788
+cycle 3 rss MiB 200.5 threads handles 182 784
+cycle 4 rss MiB 202.4 threads handles 182 782
+cycle 5 rss MiB 201.6 threads handles 182 782
+cycle 6 rss MiB 201.0 threads handles 182 783
+cancel and retry OK
+cycle 7 rss MiB 199.3 threads handles 182 785
+cycle 8 rss MiB 202.8 threads handles 182 782
+cycle 9 rss MiB 204.4 threads handles 182 786
+cycle 10 rss MiB 200.8 threads handles 182 781
+cycle 11 rss MiB 181.1 threads handles 182 778
+cycle 12 rss MiB 204.3 threads handles 182 786
+done
+exit 0
