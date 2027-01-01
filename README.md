@@ -1,4 +1,6 @@
-﻿# Apex Coaching Player v1.0 RC ｜ Windows版 Phase 7
+﻿# [Codex] Apex Coaching Player v1.0 RC ｜ Windows版 Phase 7
+
+> このプロジェクトは、依頼者の仕様に基づき OpenAI Codex が設計・実装しました。
 
 3人の録画を同期して、指摘を字幕と描画で残し、選手別のMP4と共有用の文章を作ります。マイクや外部サービスの認証は不要です。
 
