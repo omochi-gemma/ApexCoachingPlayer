@@ -12,11 +12,12 @@ from PySide6.QtCore import QThread, Signal
 
 APP = Path(__file__).resolve().parent
 ROOT = APP.parent / 'recordings'
-TOOLS = ROOT / 'tools'
+RUNTIME = APP.parent / '.runtime'
+TOOLS = RUNTIME / 'tools'
 BIN = TOOLS / 'Scripts'
-FF = TOOLS / 'Lib/site-packages/static_ffmpeg/bin/win32'
-PY = str(BIN / 'python.exe')
-ACTIVE = APP / 'active.txt'
+FF = RUNTIME / 'ffmpeg-8.0.1-essentials_build/bin'
+PY = str(TOOLS / 'python.exe')
+ACTIVE = RUNTIME / 'active.txt'
 
 
 def youtube(url):
@@ -74,9 +75,11 @@ def command(j):
 def environment():
     env = os.environ.copy()
     env.update(PATH=os.pathsep.join([str(BIN),str(FF),env['PATH']]),
-               PYTHONUTF8='1', PYTHONIOENCODING='utf-8', PYTHONPATH='')
+               PYTHONUTF8='1', PYTHONNOUSERSITE='1', PYTHONIOENCODING='utf-8', PYTHONPATH='')
     if ACTIVE.exists():
-        env['PYTHONPATH'] = str(APP / ACTIVE.read_text().strip())
+        name = ACTIVE.read_text(encoding='utf8').strip()
+        if re.fullmatch(r'yt-[a-zA-Z0-9_-]+', name) and (ACTIVE.parent/name/'yt_dlp/__main__.py').is_file():
+            env['PYTHONPATH'] = str(ACTIVE.parent/name)
     return env
 
 
@@ -128,8 +131,8 @@ class Worker(QThread):
     def tools(self):
         env = environment()
         if self.update:
-            dest = Path(mkdtemp(prefix='yt-',dir=APP))
-            self.execute([PY,'-m','pip','install','--target',str(dest),'-U','yt-dlp[default]'],
+            dest = Path(mkdtemp(prefix='yt-',dir=ACTIVE.parent))
+            self.execute([PY,'-I','-m','pip','--isolated','install','--target',str(dest),'-U','yt-dlp[default]'],
                          APP,self.log.emit)
             env['PYTHONPATH'] = str(dest)
         result = []

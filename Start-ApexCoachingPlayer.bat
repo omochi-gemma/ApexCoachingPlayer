@@ -1,30 +1,32 @@
 @echo off
-setlocal
-title Apex Coaching Player v1.0 RC
-cd /d "%~dp0"
-set "PY=.venv\Scripts\python.exe"
-if exist "%PY%" goto check
-python -c "import sys;sys.exit(sys.version_info[:2]!=(3,12))" >nul 2>&1
-if errorlevel 1 goto pythonError
-python -m venv .venv
-if errorlevel 1 goto failed
+setlocal EnableExtensions DisableDelayedExpansion
+pushd "%~dp0" || exit /b 1
+set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
+set "PYTHONHOME="
+set "PYTHONPATH="
+set "PYTHONNOUSERSITE=1"
+set "PYTHONUTF8=1"
+set "PYTHONDONTWRITEBYTECODE=1"
+set "QT_PLUGIN_PATH="
+set "QT_QPA_PLATFORM_PLUGIN_PATH="
+set "IMAGEIO_FFMPEG_EXE="
+set "PATH=%CD%\.runtime\tools\Scripts;%CD%\.runtime\ffmpeg-8.0.1-essentials_build\bin;%SystemRoot%\System32;%SystemRoot%;%SystemRoot%\System32\WindowsPowerShell\v1.0"
+if /i "%~1"=="--check" goto check
+if not exist ".runtime\tools\python.exe" goto missing
+if not exist ".runtime\ready" goto missing
+".runtime\tools\python.exe" -s "player\main.py"
+set "rc=%errorlevel%"
+if not "%rc%"=="0" goto failed
+goto end
 :check
-"%PY%" player\runtime7.py
-if errorlevel 2 goto failed
-if not errorlevel 1 goto launch
-echo Installing the tested dependency versions...
-"%PY%" -m pip install -r player\requirements.txt
-if errorlevel 1 goto failed
-"%PY%" player\runtime7.py
-if errorlevel 1 goto failed
-:launch
-if /i "%~1"=="--check" exit /b 0
-"%PY%" player\main.py
-if errorlevel 1 goto failed
-exit /b 0
-:pythonError
-echo Install Python 3.12 x64 with PATH enabled.
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File setup\bootstrap.ps1 Check
+set "rc=%errorlevel%"
+goto end
+:missing
+set "rc=1"
 :failed
-echo Startup failed. See README.md and the error above.
-if /i not "%~1"=="--check" pause
-exit /b 1
+echo Please run Setup.bat and Check-Environment.bat.
+if /i not "%~1"=="--quiet" pause
+:end
+popd
+exit /b %rc%

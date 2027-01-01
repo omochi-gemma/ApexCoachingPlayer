@@ -1,4 +1,4 @@
-﻿"""recordings/verify.py の検査を任意のアーカイブに適用する。"""
+"""recordings/verify.py の検査を任意のアーカイブに適用する。"""
 import json
 from array import array
 from fractions import Fraction
@@ -7,13 +7,16 @@ import sys
 from pathlib import Path
 
 
+BIN = Path(__file__).resolve().parents[1] / '.runtime/ffmpeg-8.0.1-essentials_build/bin'
+
+
 def check(ok, message):
     if not ok:
         raise ValueError(message)
 
 
 def packets(path, index):
-    args = ['ffprobe', '-v', 'error', '-select_streams', str(index),
+    args = [str(BIN/'ffprobe.exe'), '-v', 'error', '-select_streams', str(index),
             '-show_entries', 'packet=pts_time,dts_time', '-of', 'csv=p=0', str(path)]
     pts = []
     dts = array('d')
@@ -40,7 +43,7 @@ def packets(path, index):
 
 
 def verify(path, expected, height, fps, full):
-    data = json.loads(s.check_output(['ffprobe', '-v', 'error', '-show_streams',
+    data = json.loads(s.check_output([str(BIN/'ffprobe.exe'), '-v', 'error', '-show_streams',
                       '-show_format', '-of', 'json', str(path)]))
     path.with_suffix('.json').write_text(json.dumps(data, indent=2), encoding='utf8')
     v, = [t for t in data['streams'] if t['codec_type'] == 'video']
@@ -59,7 +62,7 @@ def verify(path, expected, height, fps, full):
               abs(end-start-float(t['duration'])) < .15, '冒頭・終端の時刻異常')
     if full:
         print('全編デコード中', flush=True)
-        s.run(['ffmpeg','-nostdin','-v','warning','-xerror','-err_detect','explode',
+        s.run([str(BIN/'ffmpeg.exe'),'-nostdin','-v','warning','-xerror','-err_detect','explode',
                '-i',str(path),'-map','0:v','-map','0:a','-f','null','-'], check=True)
     print('PASS' if full else 'PASS (全編未検査)')
 

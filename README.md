@@ -1,4 +1,4 @@
-﻿# [Codex] Apex Coaching Player v1.0 RC ｜ Windows版 Phase 7
+﻿# [Codex] Apex Coaching Player v1.1 ｜ Windows版
 
 > このプロジェクトは、依頼者の仕様に基づき OpenAI Codex が設計・実装しました。
 
@@ -6,9 +6,31 @@
 
 [検証記録と制限](docs/PHASE7.md) ・ [実機チェック](docs/ACCEPTANCE.md) ・ [変更履歴](CHANGELOG.md)
 
+## はじめて使う方へ
+
+Windows 10 / 11 の x64 PC、標準の Windows PowerShell 5.1、初回のインターネット接続、3 GB 以上の空き容量を用意してください。録画や動画の書き出しには別途容量が必要です。Python、Git、管理者権限、PATH の設定は通常不要です。
+
+1. [GitHub の main](https://github.com/omochi-gemma/ApexCoachingPlayer) で **Code → Download ZIP** を選びます。[最新版の ZIP を直接取得](https://github.com/omochi-gemma/ApexCoachingPlayer/archive/refs/heads/main.zip) もできます。Releases は旧版の保管用です。
+2. ZIPを右クリックして「すべて展開」を選び、書き込み可能な浅い場所に展開します。ZIPの中から直接起動しないでください。
+3. 展開したフォルダーの **Setup.bat** をダブルクリックし、「セットアップ完了」を待ちます。初回は約500 MBを取得し、キャッシュ込みで約1.9 GBを使用します。
+4. **Start-ApexCoachingPlayer.bat** で再生・編集、**Start-Downloader.bat** で取得します。プレイヤーは導入後オフラインで使えます。動画取得とツール更新には通信が必要です。
+
+### 修復・更新・バックアップ
+
+- **Check-Environment.bat** はインストールを行いません。検査ログと書き込みテスト用の一時ファイルを作成します。ERROR の項目と `logs/Check-*.log` を確認してください。
+- 起動しない場合や移動後は両アプリを閉じて **Setup.bat** を再実行します。不足・破損した部品をキャッシュから復元し、必要な場合だけ再取得します。通信が切れたら再接続後にやり直してください。取得途中のファイルは再取得します。詳細は `logs/Install-*.log` に残ります。
+- 空き容量、書き込み権限、長すぎるパス、組織の通信・実行制限を確認してください。セキュリティ設定を無効にせず、管理されたPCでは管理者に相談してください。修復が続けて失敗する場合は、新しいフォルダーに展開し直してください。
+- 更新前は編集内容を正式保存し、録画（通常 recordings）、保存先に選んだ .apexcoach とプリセット、書き出し先（exports 等）、外部の素材を別の場所にコピーします。設定・復旧データは通常 `%LOCALAPPDATA%\Apex Coaching Player\ApexCoach` にあります。プロジェクトには録画本体は含まれません。
+- 更新は新しいZIPを別フォルダーに展開し、Setup.bat を実行する方法が安全です。環境を再利用する場合は両アプリを閉じて .runtime を新しいフォルダーにコピーしてから実行します。素材の場所が変わった場合は開くときに再指定します。
+- アンインストールはバックアップと移行先の読み込みを確認してから、展開したフォルダーを削除します。外部の録画・設定は残ります。設定も不要なら上記の ApexCoach フォルダーを別途整理してください。
+
+### 専用環境について
+
+両アプリは .runtime 内の Python 3.12.10 x64 と PySide6 6.12.1 を共有します。OSのPythonや旧 .venv は変更しません。初回は [Python の NuGet 配布物](https://www.nuget.org/packages/python/3.12.10)、[PyPI](https://pypi.org/)、[Gyan の FFmpeg 8.0.1 Windows ビルド](https://github.com/GyanD/codexffmpeg/releases/tag/8.0.1) から取得し、固定の SHA-256 で照合します。実行環境をGitHubに同梱していません。各ツールのライセンスは取得した配布物を参照してください。セットアップ時の PowerShell 実行ポリシー指定と PATH 変更はそのプロセス内だけです。
+
 ## サンプルで最初の1本を作る
 
-1. ZIPをすべて書き込み可能なフォルダーに展開します。Windows x64でPython 3.12をPATHに登録し、[Start-ApexCoachingPlayer.bat](Start-ApexCoachingPlayer.bat) を実行します。初回は固定版の依存パッケージを取得します。環境だけ調べるときはPowerShellで `.\Start-ApexCoachingPlayer.bat --check` を実行します。別版の仮想環境がある場合は別フォルダーへ展開してください。
+1. セットアップ後に [Start-ApexCoachingPlayer.bat](Start-ApexCoachingPlayer.bat) を実行します。
 2. 音量を下げて Ctrl+O で [振り返り.apexcoach](example/phase7/振り返り.apexcoach) を開きます。Ctrl+Shift+S で自分のコピーを保存します。example/team の3本も必要です。
 3. **プロジェクト → 解説クリップ管理・振り返り… → 振り返り → 全体プレビュー** を開きます。20秒で複数視点の解説、32.5秒で試合の区切りに移ります。「前へ」「次へ」、項目選択、下のバーで移動できます。
 4. 「出力キュー」で「標準」とセッション先を選びます。「振り返り」に戻って「キューへ追加」し、「開始」を押します。完了した行を選び「再生」で確認します。[完成例 72.5秒](example/phase7/reviews/合流とカバーの振り返り.mp4) と [共有資料](example/phase7/share/合流とカバーの振り返り/) も同梱しています。
@@ -88,7 +110,7 @@
 
 ## 字幕付き解説を作る
 
-1. Windows の Python 3.12 で **Start-ApexCoachingPlayer.bat** を実行します。初回は PySide6、PyAV、imageio-ffmpeg を取得します。導入後の動画生成はローカルで完結します。
+1. セットアップ後に **Start-ApexCoachingPlayer.bat** を実行します。
 2. すぐ試すには「プロジェクト → 開く」で [解説.apexcoach](example/解説.apexcoach) を選び、「プロジェクト → 解説クリップを再編集」で「カバーの距離」を開きます。[完成MP4](example/解説.mp4) は無音の合成素材です。
 3. 自分の映像では同期を適用し、描画を確定してブックマークにメモを記入します。一覧で選び「解説クリップを作成」を押します。前10秒・後5秒が初期範囲です。印なしなら「プロジェクト → 現在位置から解説クリップを作成」を使います。
 4. 「区間」で共通開始・終了秒を設定します。時刻は小数第3位まで入力できます。試合・同期区間・スキップの境界で初期範囲を調整します。欠落やスキップを含む範囲は出力できません。
@@ -123,30 +145,18 @@
 | archives | Phase 1～4 の旧構成の復元用ZIP |
 | logs / samples | 性能計測・テスト記録・合成動画 |
 
-起動用batはこの場所で使用してください。.venv、downloader/.gui、recordings/tools は実行環境です。過去のZIPを使う場合は別の場所に展開し、同梱の説明書に従ってください。
+起動用batと .runtime はプロジェクトの直下に置いてください。旧版はその版の説明書に従ってください。
 
 ## まずサンプルで試す
 
-1. Windows x64にPython 3.12 x64を用意し、プロジェクトを書き込み可能な場所に置きます。
-2. **Start-ApexCoachingPlayer.bat** をダブルクリックします。初回はフォルダー内に .venv を作成し、必要なライブラリを取得します。インストール済みの場合はそのまま起動します。
+1. 上記の手順で Setup.bat を実行します。
+2. **Start-ApexCoachingPlayer.bat** をダブルクリックします。
 3. **Ctrl+O** で [example/チーム練習.apexcoach](example/チーム練習.apexcoach) を開きます。同じフォルダーのA・B・Cの合成動画を参照します。動画は無音で、アプリの動作確認に使う時刻とフレーム番号が入っています。
 4. 共通時刻3秒でBの表示と図形が復元されます。Bに焼き込んだ2990msは補正後のフレーム境界です。右上の「一覧・メモ」を押して4件のブックマークと日本語メモを確認します。Ctrl+Shift+Sでコピーを作ってから操作すると、元のサンプルを残せます。
 
 ![試合レビューとブックマーク](screenshots/phase4-review.png)
 
 実機での受入は [ACCEPTANCE.md](docs/ACCEPTANCE.md) を参照してください。旧版からの復元用ZIPは開発用の作業フォルダーに残しています。今回の配布ZIPには旧版、仮想環境、大容量の性能試験用動画を含めていません。
-
-## 起動（PowerShell）
-
-Windows x64、Python 3.12を想定しています。このフォルダーで実行してください。既にこの作業フォルダーの .venv がある場合は最後の行だけで起動できます。
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r player/requirements.txt
-.\.venv\Scripts\python.exe player/main.py
-```
-
-初回のパッケージ取得には通信が必要です。起動後はローカルで動作します。別途FFmpegのインストールは不要です。
 
 ## 最初の操作
 
@@ -284,7 +294,7 @@ Mで記録した時点の試合・共通時刻・視点を保持します。「�
 - 「読み込み時間超過」「シーク時間超過」やデコードエラーでは該当する視点とファイルを確認し、ローカルの正常な素材で「再試行」または「素材選択」から再設定してください。「再試行」も3本を開き直して個別調整に戻ります。
 - 「精度未検証」はPTS欠損や逆行などです。誤った映像のまま再生を続けません。別のファイルを指定してください。
 - 待機が多い場合は1倍速に戻し、ほかの負荷の高い処理を止めて試してください。CPUでデコードします。音声が出ない場合は消音、音量、選択した素材の音声の有無、Windowsの既定出力を確認し、機器切り替え後は再起動してください。
-- ダウンロードした別のPCに .venv をコピーせず、起動手順で作り直してください。
+- 別のPCでは ZIP を展開して Setup.bat を実行してください。
 
 ## Phase 0 と採用したエンジン
 
@@ -301,6 +311,7 @@ Mで記録した時点の試合・共通時刻・視点を保持します。「�
 開発用依存には pytest を追加します。生成先に同名ファイルが存在する場合は上書きしません。今回の作業フォルダーには生成済み素材があるため生成コマンドを省略できます。長時間用3本は約1.8GBです。音声ありの試験ではテスト音が出ます。音量に注意してください。
 
 ```powershell
+python -m venv .venv  # 以下は開発者向け。別途 Python 3.12 を使用します。
 $p = ".\.venv\Scripts\python.exe"
 & $p -m pip install -r player/dev.txt
 & $p player/generate.py

@@ -1,10 +1,12 @@
-﻿# Apex Coaching Player 用アーカイブ取得（Windows）
+# Apex Coaching Player 用アーカイブ取得（Windows）
 
-downloader フォルダーの Start.bat をダブルクリックします。初回は Python 3.12 と PySide6 Essentials 6.12.1 を専用の .gui に用意します。Python 3.12 と py ランチャーが必要です。既存の .gui が利用できる場合はそのまま起動します。
+## 導入と修復
 
-## 前提
+Windows 10 / 11 x64 で [GitHubのZIP](https://github.com/omochi-gemma/ApexCoachingPlayer/archive/refs/heads/main.zip) を「すべて展開」し、最上位の Setup.bat を実行します。初回は通信約500 MB、空き容量3 GB以上が目安です。PythonやGitの事前導入は不要です。完了後は Start-Downloader.bat、またはこのフォルダーの Start.bat で開きます。プレイヤーは Start-ApexCoachingPlayer.bat です。
 
-このPCの既存の recordings/tools を参照します。Scripts 内の python.exe、yt-dlp、Deno と Lib/site-packages/static_ffmpeg/bin/win32 内の FFmpeg、FFprobe が必要です。プレイヤーの .venv は使用しません。downloader と recordings の位置関係は維持してください。動画の出力先は自由に選べます。
+取得ツールは .runtime にあり、recordings は録画用です。初期版は yt-dlp 2026.12.12、yt-dlp-ejs 0.9.0、Deno 2.9.9、FFmpeg / FFprobe 8.0.1 です。取得にはインターネット接続が必要です。許可を得た素材を利用してください。
+
+起動できない場合は Check-Environment.bat で確認し、両アプリを閉じて Setup.bat を再実行します。更新・削除前に録画先と保存したプロジェクト等を別の場所にコピーしてください。[更新・ログ・バックアップ・アンインストールの手順](../README.md#はじめて使う方へ) も確認してください。
 
 ## 操作
 
@@ -15,7 +17,7 @@ downloader フォルダーの Start.bat をダブルクリックします。初�
 5. 「検証完了」を確認し「保存先を開く」で直近のセッションを表示します。「簡易検証完了（全編未検査）」はデコードだけを省略した結果です。
 6. 「中断」は処理中と待機中の視点を止めます。「再開」は同じアプリ起動中の元の設定を使います。取得途中はサーバーが対応すれば .part を再利用し、検証途中は検証の先頭からやり直します。結合中断後など再開に失敗した場合は再試行してください。
 7. 「失敗分を再試行」は失敗した視点のみ新しい作業フォルダーで取得します。入力欄の変更は新規開始に反映します。終了後のキュー復元はありません。閉じると処理を中断して終了します。
-8. 「更新」は PyPI から yt-dlp[default] を downloader 内の新規 yt- フォルダーに導入し、バージョン照会成功後に active.txt で利用先を切り替えます。以前の版は残ります。更新にはネット接続が必要です。動画URLは更新処理には渡しません。
+8. 「更新」は PyPI から yt-dlp[default] を .runtime 内の新規 yt- フォルダーに導入し、バージョン照会成功後に .runtime/active.txt で利用先を切り替えます。以前の版は残ります。更新にはネット接続が必要です。動画URLは更新処理には渡しません。
 
 ## 出力と検査
 
@@ -36,6 +38,6 @@ HTTPS直接取得の H.264 MP4 と AAC M4A を優先し、次に別の配信方�
 
 downloader で PowerShell から実行します。
 
-    .\.gui\Scripts\python.exe -m unittest -v
+    ..\.runtime\tools\python.exe -m unittest -v
 
-結果は tests.txt を参照してください。合成素材とローカルHTTP、モックを使います。YouTubeへの実接続、実際の更新、長時間運用は試験対象外です。
+合成素材とローカルHTTP、モックを使います。YouTubeへの実接続、実際の更新、長時間運用は試験対象外です。
